@@ -1,0 +1,35 @@
+﻿@model GameDetailCreateVM
+<div class="container">
+    <div class="row">
+        <form method="post" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label asp-for="GameId">GameName</label>
+                <select asp-for="GameId" class="form-control" asp-items="@ViewBag.Games"></select>
+                <span asp-validation-for="GameId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Overview"></label>
+                <input asp-for="Overview" class="form-control" placeholder="Enter Overview">
+                <span asp-validation-for="Overview" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MinimumRequirements"></label>
+                <input asp-for="MinimumRequirements" class="form-control" placeholder="Enter MinimumRequirements">
+                <span asp-validation-for="MinimumRequirements" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RecommendedRequirements"></label>
+                <input asp-for="RecommendedRequirements" class="form-control" placeholder="Enter RecommendedRequirements">
+                <span asp-validation-for="RecommendedRequirements" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Tutorial"></label>
+                <input asp-for="Tutorial" class="form-control" placeholder="Enter Tutorial">
+                <span asp-validation-for="Tutorial" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+</div>
