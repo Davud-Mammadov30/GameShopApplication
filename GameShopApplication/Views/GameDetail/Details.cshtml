@@ -1,0 +1,106 @@
+﻿
+@model GameDetail
+
+
+<section class="container mt-5">
+
+    <div class="row">
+
+        <div class="col-md-5">
+
+            <img src="~/img/@Model.Game.ImagePath"
+                 class="img-fluid rounded" />
+
+        </div>
+
+
+        <div class="col-md-7">
+
+
+            <h1>
+                @Model.Game.Name
+            </h1>
+
+
+            <h4>
+                Price:
+                $@Model.Game.Price
+            </h4>
+
+
+            <p>
+                Genre:
+                @Model.Game.Genre.Name
+            </p>
+
+
+            <p>
+                Publisher:
+                @Model.Game.Publisher.Name
+            </p>
+
+
+            <p>
+                Release:
+                @Model.Game.ReleaseDate.ToShortDateString()
+            </p>
+
+
+            <hr />
+
+
+            <h3>
+                Overview
+            </h3>
+
+
+            <p>
+                @Model.Overview
+            </p>
+
+
+
+            <h3>
+                Tutorial
+            </h3>
+
+
+            <p>
+                @Model.Tutorial
+            </p>
+
+
+
+            <h3>
+                Requirements
+            </h3>
+
+
+            <p>
+                Minimum:
+                @Model.MinimumRequirements
+            </p>
+
+
+            <p>
+                Recommended:
+                @Model.RecommendedRequirements
+            </p>
+
+
+
+            <a asp-controller="Purchase"
+               asp-action="Buy"
+               asp-route-id="@Model.GameId"
+               class="btn btn-warning">
+
+                Buy Game
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</section>

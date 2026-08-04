@@ -8,10 +8,13 @@
                 </div>
             </div>
             <div class="row gy-lg-10 gy-6">
+            
             @foreach (var game in Model)
             {
                 <div class="col-xxl-2 col-lg-3 col-md-4 col-sm-6">
+                    
                     <div class="game-card-wrapper mx-auto">
+                    
                         <div class="game-card mb-5 p-2">
                             <div class="game-card-border"></div>
                             <div class="game-card-border-overlay"></div>
@@ -23,7 +26,7 @@
                                     <i class="ti ti-arrow-right fs-2xl"></i>
                                 </a>
                             </div> *@
-                            <div class="game-link d-center">
+                            @* <div class="game-link d-center">
 
                                 <a asp-controller="GameDetail"
                                    asp-action="Details"
@@ -32,23 +35,60 @@
                                     <i class="ti ti-arrow-right fs-2xl"></i>
                                 </a>
 
-                            </div>
+                            </div> *@
                         </div>
                         @* <a href="tournaments-details.html">
                             <h4 class="game-title mb-0 tcn-1 cursor-scale growDown2 title-anim">
                                 @game.Name
                             </h4>
                         </a> *@
-                        <h4 class="game-title mb-2">
+                        <h4 class="game-title">
                             @game.Name
                         </h4>
-                        <p class="tcn-6">
+                        <p>
                             @game.GenreName
                         </p>
-
+                        <p>
+                            @game.PublisherName
+                        </p>
+                        <p>
+                            Released:
+                            @game.ReleaseDate.ToString("yyyy")
+                        </p>
                         <h5 class="tcp-2">
                             $@game.Price
                         </h5>
+                        @* <a asp-controller="GameDetail"
+                           asp-action="Details"
+                           asp-route-id="@game.Id"
+                           class="btn2">
+
+                            Details
+
+                        </a>
+                        <a asp-controller="Purchase"
+                           asp-action="Buy"
+                           asp-route-id="@game.Id"
+                           class="btn2">
+
+                            Buy
+
+                        </a> *@
+                        <div class="d-flex gap-2 mt-auto">
+                            <a asp-controller="GameDetail"
+                               asp-action="Details"
+                               asp-route-id="@game.Id"
+                               class="btn btn-outline-light flex-fill">
+                                Details
+                            </a>
+
+                            <a asp-controller="Purchase"
+                               asp-action="Buy"
+                               asp-route-id="@game.Id"
+                               class="btn btn-warning flex-fill">
+                                Buy
+                            </a>
+                        </div>
                     </div>
                 </div>
             }

@@ -1,0 +1,56 @@
+﻿@model List<UserGame>
+
+
+<div class="container">
+
+    <h1>
+        My Library
+    </h1>
+
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+
+            <div class="col-md-3">
+
+
+                <div class="card">
+
+
+                    <img src="~/img/@item.Game.ImagePath"
+                         class="card-img-top" />
+
+
+                    <div class="card-body">
+
+                        <h4>
+                            @item.Game.Name
+                        </h4>
+
+
+                        <p>
+                            Purchased:
+                            @item.PurchasedAt.ToShortDateString()
+                        </p>
+
+
+                        <button class="btn btn-success">
+                            Play
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        }
+
+    </div>
+
+</div>

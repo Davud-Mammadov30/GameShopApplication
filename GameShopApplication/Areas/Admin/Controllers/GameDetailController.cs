@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 
 namespace GameShopApplication.Areas.Admin.Controllers
 {
+    [Area("Admin")]
     public class GameDetailController : Controller
     {
         private readonly AppDbContext _context;
@@ -34,8 +35,9 @@ namespace GameShopApplication.Areas.Admin.Controllers
             return View(gamedetails);
         }
 
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+            await _SendGamesWithViewBag();
             return View();
         }
         [HttpPost]
@@ -120,5 +122,6 @@ namespace GameShopApplication.Areas.Admin.Controllers
             }).ToListAsync();
             ViewBag.Games = games;
         }
+        
     }
 }

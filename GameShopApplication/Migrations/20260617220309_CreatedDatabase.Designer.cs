@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GameShopApplication.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260608163044_InitDB")]
-    partial class InitDB
+    [Migration("20260617220309_CreatedDatabase")]
+    partial class CreatedDatabase
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -32,6 +32,9 @@ namespace GameShopApplication.Migrations
 
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
+
+                    b.Property<decimal>("Balance")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
@@ -256,6 +259,34 @@ namespace GameShopApplication.Migrations
                     b.ToTable("Publishers");
                 });
 
+            modelBuilder.Entity("GameShopApplication.Models.UserGame", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AppUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("PurchasedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId");
+
+                    b.HasIndex("AppUserId", "GameId")
+                        .IsUnique();
+
+                    b.ToTable("UserGames");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -449,6 +480,25 @@ namespace GameShopApplication.Migrations
                     b.Navigation("Order");
                 });
 
+            modelBuilder.Entity("GameShopApplication.Models.UserGame", b =>
+                {
+                    b.HasOne("GameShopApplication.Models.AppUser", "AppUser")
+                        .WithMany("UserGames")
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GameShopApplication.Models.Game", "Game")
+                        .WithMany("UserGames")
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
+
+                    b.Navigation("Game");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -503,6 +553,8 @@ namespace GameShopApplication.Migrations
             modelBuilder.Entity("GameShopApplication.Models.AppUser", b =>
                 {
                     b.Navigation("Orders");
+
+                    b.Navigation("UserGames");
                 });
 
             modelBuilder.Entity("GameShopApplication.Models.Game", b =>
@@ -511,6 +563,8 @@ namespace GameShopApplication.Migrations
                         .IsRequired();
 
                     b.Navigation("OrderItems");
+
+                    b.Navigation("UserGames");
                 });
 
             modelBuilder.Entity("GameShopApplication.Models.Genre", b =>

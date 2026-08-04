@@ -69,7 +69,18 @@
                                 <div class="img-area overflow-hidden">
                                     <img class="w-100" src="~/img/profile.png" alt="profile">
                                 </div>
-                                <span class="user-name d-none d-xxl-block text-nowrap">David Malan</span>
+                                @if (User?.Identity?.IsAuthenticated ?? false)
+                                {
+                                    <span class="user-name d-none d-xxl-block text-nowrap">
+                                        @User.Identity.Name
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="user-name d-none d-xxl-block text-nowrap">
+                                        Guest
+                                    </span>
+                                }
                                 <i class="ti ti-chevron-down d-none d-xxl-block"></i>
                             </div>
                         </div>
@@ -196,103 +207,158 @@
         </div>
     </div>
     <!-- connect your Wallet section end -->
-    <!-- user account details popup start  -->
+    <!-- user account details popup start -->
     <div class="user-account-popup p-4">
         <div class="account-items d-grid gap-1" data-tilt>
+
             <div class="user-level-area p-3">
                 <div class="user-info d-between">
-                    @if(User?.Identity?.IsAuthenticated ?? false)
+
+                    @if (User?.Identity?.IsAuthenticated ?? false)
                     {
-                        <span class="user-name fs-five">@User.Identity.Name</span>
-                        <a asp-controller="Account" asp-action="Logout" >
-                            Logout
-                        </a>
+                        <span class="user-name fs-five">
+                            @User.Identity.Name
+                        </span>
                     }
                     else
                     {
-                        <a asp-controller="Account" asp-action="Login">
-                            Login
-                        </a>
-                        <a asp-controller="Account" asp-action="Register">
-                            Register
-                        </a>
+                        <span class="user-name fs-five">
+                            Guest
+                        </span>
                     }
-                    @* <span class="user-name fs-five">David Malan</span> *@
+
+
                     <div class="badge d-flex align-items-center">
                         <i class="ti ti-medal fs-three fs-normal tcp-2"></i>
                         <i class="ti ti-medal fs-three fs-normal tcp-2"></i>
                         <i class="ti ti-medal fs-three fs-normal tcp-2"></i>
                     </div>
+
                 </div>
+
+
                 <div class="user-level">
-                    <span class="level-title tcn-6">Level</span>
+                    <span class="level-title tcn-6">
+                        Level
+                    </span>
+
                     <div class="level-bar my-1">
-                        <div class="level-progress" style="width: 30%;"></div>
+                        <div class="level-progress" style="width:30%;">
+                        </div>
                     </div>
+
                 </div>
+
             </div>
-            <a href="profile.html" class="account-item">View Profile</a>
-            <button class="bttn account-item">Logout</button>
+
+
+            @if (User?.Identity?.IsAuthenticated ?? false)
+            {
+                <a asp-controller="Library"
+                   asp-action="Index"
+                   class="account-item">
+                    My Library
+                </a>
+
+
+                <a asp-controller="Account"
+                   asp-action="Logout"
+                   class="account-item">
+                    Logout
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="account-item">
+                    Login
+                </a>
+
+
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="account-item">
+                    Register
+                </a>
+            }
+
+
         </div>
     </div>
-    <!-- user account details popup end  -->
+    <!-- user account details popup end -->
 
     <main class="main-container container-fluid d-flex pt-20 px-0 position-relative">
         <aside class="sidebar">
             <div class="sidebar-wrapper d-flex">
                 <div class="sidebar-game-list-wrapper py-xxl-15 py-sm-10 py-4 px-xxl-7 px-lg-4 px-md-3 px-2">
                     <div class="sidebar-game-list" data-lenis-prevent>
-                        <ul class="d-grid gap-xxl-6 gap-lg-4 gap-3">
-                            <li class="game-list-link">
-                                <a href="tournaments.html" class="w-100 h-100">
-                                    <img src="~/img/gl-1.png" alt="">
+                        <ul class="d-grid gap-sm-6 gap-3 p-lg-2 p-1">
+
+
+                            <!-- Games -->
+                            <li>
+                                <a asp-controller="Home"
+                                   asp-action="Index"
+                                   class="menu-link box-style active"
+                                   title="Games">
+
+                                    <i class="ti ti-device-gamepad-2 fs-2xl"></i>
+
                                 </a>
                             </li>
-                            <li class="game-list-link">
-                                <a href="tournaments.html" class="w-100 h-100">
-                                    <img src="~/img/gl-2.png" alt="">
+
+
+                            <!-- Library -->
+                            <li>
+                                <a asp-controller="Library"
+                                   asp-action="Index"
+                                   class="menu-link box-style"
+                                   title="Library">
+
+                                    <i class="ti ti-library fs-2xl"></i>
+
                                 </a>
                             </li>
-                            <li class="game-list-link">
-                                <a href="tournaments.html" class="w-100 h-100">
-                                    <img src="~/img/gl-3.png" alt="">
+
+
+                            <!-- Orders (optional) -->
+                            <li>
+                                <a asp-controller="Order"
+                                   asp-action="Index"
+                                   class="menu-link box-style"
+                                   title="Orders">
+
+                                    <i class="ti ti-shopping-cart fs-2xl"></i>
+
                                 </a>
                             </li>
-                            <li class="game-list-link">
-                                <a href="tournaments.html" class="w-100 h-100">
-                                    <img src="~/img/gl-4.png" alt="">
+
+
+                            <!-- Messages -->
+                            <li>
+                                <a href="#"
+                                   class="menu-link box-style"
+                                   title="Messages">
+
+                                    <i class="ti ti-messages fs-2xl"></i>
+
                                 </a>
                             </li>
-                            <li class="game-list-link">
-                                <a href="tournaments.html" class="w-100 h-100">
-                                    <img src="~/img/gl-5.png" alt="">
+
+
+                            <!-- FAQ -->
+                            <li>
+                                <a href="#"
+                                   class="menu-link box-style"
+                                   title="FAQ">
+
+                                    <i class="ti ti-message-circle-question fs-2xl"></i>
+
                                 </a>
                             </li>
-                            <li class="game-list-link">
-                                <a href="tournaments.html" class="w-100 h-100">
-                                    <img src="~/img/gl-6.png" alt="">
-                                </a>
-                            </li>
-                            <li class="game-list-link">
-                                <a href="tournaments.html" class="w-100 h-100">
-                                    <img src="~/img/gl-7.png" alt="">
-                                </a>
-                            </li>
-                            <li class="game-list-link">
-                                <a href="tournaments.html" class="w-100 h-100">
-                                    <img src="~/img/gl-8.png" alt="">
-                                </a>
-                            </li>
-                            <li class="game-list-link">
-                                <a href="tournaments.html" class="w-100 h-100">
-                                    <img src="~/img/gl-9.png" alt="">
-                                </a>
-                            </li>
-                            <li class="game-list-link">
-                                <a href="tournaments.html" class="w-100 h-100">
-                                    <img src="~/img/gl-10.png" alt="">
-                                </a>
-                            </li>
+
+
                         </ul>
                     </div>
                     <div class="discord-live-chat d-center w-100 z-3">
@@ -320,8 +386,12 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="teams.html" class="menu-link box-style">
-                                    <i class="ti ti-users-group fs-2xl"></i>
+                                <a asp-controller="Library"
+                                   asp-action="Index"
+                                   class="menu-link box-style">
+
+                                    <i class="ti ti-device-gamepad fs-2xl"></i>
+
                                 </a>
                             </li>
                             <li>

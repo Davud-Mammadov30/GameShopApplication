@@ -21,6 +21,7 @@ namespace GameShopApplication.Contexts
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderItem> OrderItems { get; set; }
         public DbSet<GameDetail> GameDetails { get; set; }
+        public DbSet<UserGame> UserGames { get; set; }
 
     }
 }

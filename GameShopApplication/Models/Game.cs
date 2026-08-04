@@ -18,5 +18,6 @@ namespace GameShopApplication.Models
         public GameDetail GameDetail { get; set; }
 
         public ICollection<OrderItem> OrderItems { get; set; } = [];
+        public ICollection<UserGame> UserGames { get; set; } = [];
     }
 }
